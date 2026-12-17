@@ -57,12 +57,14 @@ Several repos below are private while in development (Nightfall Desktop is publi
 <tr>
 <td width="50%" valign="top">
 
-#### 🔒 Cypher
-**Local redaction layer for cloud AI prompts** · `private`
+#### 🔒 [Cypher](https://github.com/mayank-singh-io/cypher)
+**Local redaction layer for cloud AI prompts** · `public`
 
 Chrome MV3 extension that tokenises confidential values *before* a prompt leaves the machine and restores them in the streamed reply — so ChatGPT and Claude never receive the identifiers. Patches `window.fetch` in the page world to rewrite both the outgoing body and the incoming SSE stream.
 
-Detection is entirely on-device with **zero network egress, CI-enforced**. A 40 KB two-layer engine runs at **0.031 ms median** per document; **431 tests**, with false positives on clean documents cut from 13 → 1 across a 46-document labelled corpus.
+Detection is entirely on-device with **zero network egress, CI-enforced**. A 48 KB two-layer engine runs at a **0.045–0.049 ms median** per document; **457 tests**, with false positives on clean documents cut from 13 → 1 across a 46-document corpus of 163 labelled values.
+
+The Layer 1 engine is published on its own as [`india-pii`](https://www.npmjs.com/package/india-pii) — zero dependencies, ESM and CommonJS.
 
 `TypeScript` `Chrome MV3` `SSE` `Vitest`
 
