@@ -51,7 +51,7 @@ I also work **agent-first on every project**, using a structured spec-to-archite
 
 ### Selected work
 
-Several repos below are private while in development (Nightfall Desktop is public) — happy to walk through the code or give access on request.
+Some repos below are private while in development — happy to walk through the code or give access on request. Cypher and Nightfall Desktop are public.
 
 <table>
 <tr>
@@ -60,9 +60,9 @@ Several repos below are private while in development (Nightfall Desktop is publi
 #### 🔒 [Cypher](https://github.com/mayank-singh-io/cypher)
 **Local redaction layer for cloud AI prompts** · `public`
 
-Chrome MV3 extension that tokenises confidential values *before* a prompt leaves the machine and restores them in the streamed reply — so ChatGPT and Claude never receive the identifiers. Patches `window.fetch` in the page world to rewrite both the outgoing body and the incoming SSE stream.
+Chrome MV3 extension that tokenises confidential values *before* a prompt leaves the machine and restores them in the streamed reply — so the provider never receives the identifiers. Verified on ChatGPT; Claude support is implemented but not yet verified. Patches `window.fetch` in the page world to rewrite both the outgoing body and the incoming SSE stream.
 
-Detection is entirely on-device with **zero network egress, CI-enforced**. A 48 KB two-layer engine runs at a **0.045–0.049 ms median** per document; **457 tests**, with false positives on clean documents cut from 13 → 1 across a 46-document corpus of 163 labelled values.
+Detection is entirely on-device with **zero network egress, CI-enforced**. A 48 KB two-layer engine runs at a **0.045–0.049 ms median** per document; false positives on clean documents cut from 13 → 1 across a 46-document corpus of 163 labelled values.
 
 The Layer 1 engine is published on its own as [`india-pii`](https://www.npmjs.com/package/india-pii) — zero dependencies, ESM and CommonJS.
 
